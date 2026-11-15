@@ -2,9 +2,13 @@
 <resources>
     <string name="app_name">方晨2024080805</string>
 
-    <!-- 各 Activity 标题 -->
+    <!-- 各界面标题 -->
     <string name="title_person_info">信息修改</string>
-    <string name="title_card_game">翻牌游戏</string>
+
+    <!-- 底部导航（三个 Fragment） -->
+    <string name="tab_info">个人信息</string>
+    <string name="tab_pair">两张牌</string>
+    <string name="tab_triple">三张牌</string>
 
     <!-- 字段名称 -->
     <string name="label_avatar">头像</string>
@@ -76,8 +80,9 @@
     <string name="score_format">%1$d</string>
     <string name="empty_value">—</string>
 
-    <!-- 三张牌玩法 -->
-    <string name="mode_three_cards">三张牌配对</string>
+    <!-- 玩法说明：%1$d 是每几张牌判定一次 -->
+    <string name="mode_format">每 %1$d 张一组</string>
+    <string name="msg_auto_saved">个人信息与游戏进度已保存到本地文件</string>
 
     <!-- 菜单与关于对话框 -->
     <string name="menu_about">关于</string>

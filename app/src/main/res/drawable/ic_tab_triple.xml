@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 底部导航图标：三张牌 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="#FF000000">
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M3.25,4h3.5a1.25,1.25 0 0 1 1.25,1.25v13.5a1.25,1.25 0 0 1 -1.25,1.25h-3.5a1.25,1.25 0 0 1 -1.25,-1.25v-13.5a1.25,1.25 0 0 1 1.25,-1.25zM3.5,5.5v13h3v-13z" />
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M10.25,4h3.5a1.25,1.25 0 0 1 1.25,1.25v13.5a1.25,1.25 0 0 1 -1.25,1.25h-3.5a1.25,1.25 0 0 1 -1.25,-1.25v-13.5a1.25,1.25 0 0 1 1.25,-1.25zM10.5,5.5v13h3v-13z" />
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M17.25,4h3.5a1.25,1.25 0 0 1 1.25,1.25v13.5a1.25,1.25 0 0 1 -1.25,1.25h-3.5a1.25,1.25 0 0 1 -1.25,-1.25v-13.5a1.25,1.25 0 0 1 1.25,-1.25zM17.5,5.5v13h3v-13z" />
+</vector>

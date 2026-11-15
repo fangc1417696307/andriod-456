@@ -38,6 +38,15 @@ class CardGameController(
         notifyStateChanged()
     }
 
+    /**
+     * 用存档里的模型替换当前模型（实验六：从文件恢复上次的局面）。
+     * 恢复后同样通过 [Listener] 通知界面刷新。
+     */
+    fun restoreGame(saved: CardMatchingGame) {
+        model = saved
+        notifyStateChanged()
+    }
+
     /** 玩家点击了第 index 张牌 */
     fun selectCard(index: Int) {
         if (index < 0 || index >= model.cardCount) {

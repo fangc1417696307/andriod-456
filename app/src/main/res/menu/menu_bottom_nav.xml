@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 底部导航：三个 Fragment 对应三个 Tab -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/nav_info"
+        android:icon="@drawable/ic_tab_person"
+        android:title="@string/tab_info" />
+
+    <item
+        android:id="@+id/nav_pair"
+        android:icon="@drawable/ic_tab_pair"
+        android:title="@string/tab_pair" />
+
+    <item
+        android:id="@+id/nav_triple"
+        android:icon="@drawable/ic_tab_triple"
+        android:title="@string/tab_triple" />
+</menu>

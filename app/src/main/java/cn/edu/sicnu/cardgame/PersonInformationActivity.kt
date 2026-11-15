@@ -9,6 +9,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import cn.edu.sicnu.cardgame.data.PlayerStore
+import cn.edu.sicnu.cardgame.model.Gender
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.imageview.ShapeableImageView
 import com.google.android.material.textfield.TextInputEditText
@@ -17,8 +18,9 @@ import com.google.android.material.textfield.TextInputLayout
 /**
  * 信息修改界面（二级 Activity）：修改玩家姓名、学号、电话、邮件、性别、爱好与头像。
  *
- * 修改结果保存在内存中的 [PlayerStore]（按要求无需写入文件），
- * 只有点击"保存"才写回数据，点击"取消"直接结束界面、不做任何修改。
+ * 只有点击"保存"才写回数据；写回后调用 [PlayerStore.save]，
+ * 用 ObjectOutputStream 把 Player 整体序列化到 player.dat，退出程序再打开也不会丢。
+ * 点击"取消"直接结束界面、不做任何修改。
  */
 class PersonInformationActivity : AppCompatActivity() {
 
@@ -88,7 +90,7 @@ class PersonInformationActivity : AppCompatActivity() {
         etPhone.setText(PlayerStore.phone)
         etEmail.setText(PlayerStore.email)
 
-        if (PlayerStore.gender == PlayerStore.Gender.FEMALE) {
+        if (PlayerStore.gender == Gender.FEMALE) {
             rbFemale.isChecked = true
         } else {
             rbMale.isChecked = true
@@ -134,15 +136,18 @@ class PersonInformationActivity : AppCompatActivity() {
         PlayerStore.phone = phone
         PlayerStore.email = email
         PlayerStore.gender = if (rbFemale.isChecked) {
-            PlayerStore.Gender.FEMALE
+            Gender.FEMALE
         } else {
-            PlayerStore.Gender.MALE
+            Gender.MALE
         }
         PlayerStore.hobbies = hobbyCheckBoxes
             .filter { (checkBox, _) -> checkBox.isChecked }
             .map { (_, stringRes) -> getString(stringRes) }
             .toCollection(linkedSetOf())
         PlayerStore.avatarRes = pendingAvatarRes
+
+        // 实验六：写回内存后立刻序列化到文件，保证退出程序后还能恢复
+        PlayerStore.save()
 
         Toast.makeText(this, R.string.msg_info_saved, Toast.LENGTH_SHORT).show()
         finish()

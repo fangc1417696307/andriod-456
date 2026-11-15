@@ -1,5 +1,7 @@
 package cn.edu.sicnu.cardgame.model
 
+import java.io.Serializable
+
 /**
  * 扑克牌实体类（Model 层）。
  *
@@ -8,13 +10,15 @@ package cn.edu.sicnu.cardgame.model
  *
  * 实验五在此基础上把匹配规则扩展为"三张牌"：一次提交两张已选中的牌，
  * 三张点数全同得 4 分，三张花色全同得 1 分，否则 0 分。
+ *
+ * 实验六让 Card 实现 [Serializable]，这样整桌牌可以随 [CardMatchingGame] 一起写进文件。
  */
 class Card(
     private var suit: String,
     private var rank: String,
     var isChosen: Boolean = false,
     var isMatched: Boolean = false
-) {
+) : Serializable {
 
     /** 花色，例如 "♥" */
     val suitName: String

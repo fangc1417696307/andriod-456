@@ -1,5 +1,7 @@
 package cn.edu.sicnu.cardgame.model
 
+import java.io.Serializable
+
 /**
  * 翻牌游戏的核心逻辑（Model 层）。
  *
@@ -11,10 +13,13 @@ package cn.edu.sicnu.cardgame.model
  *  - 已匹配的牌不能再被选择；
  *  - [reset] 可以重新发牌并把分数清零。
  *
+ * 实验六让整个模型实现 [Serializable]：一局游戏的分数、每一张牌的花色点数与翻开/配对状态
+ * 都能被 [java.io.ObjectOutputStream] 完整写进文件，退出程序后再读回来继续玩。
+ *
  * 为方便 View 层展示与单元测试，补充了 cardCount、groupCount、matchedGroups、cards
  * 等只读属性，以及一个内部构造方法（用固定牌组构造，使单元测试结果可预期）。
  */
-class CardMatchingGame(count: Int, val matchCount: Int = DEFAULT_MATCH_COUNT) {
+class CardMatchingGame(count: Int, val matchCount: Int = DEFAULT_MATCH_COUNT) : Serializable {
 
     var score = 0
         private set
@@ -109,6 +114,8 @@ class CardMatchingGame(count: Int, val matchCount: Int = DEFAULT_MATCH_COUNT) {
     }
 
     companion object {
+        private const val serialVersionUID = 1L
+
         /** 三张牌玩法：每凑够 3 张才判定一次 */
         const val DEFAULT_MATCH_COUNT = 3
     }

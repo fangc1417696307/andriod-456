@@ -8,6 +8,7 @@ import androidx.test.espresso.action.ViewActions.click
 import androidx.test.espresso.action.ViewActions.scrollTo
 import androidx.test.espresso.assertion.ViewAssertions.matches
 import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
+import androidx.test.espresso.matcher.ViewMatchers.withContentDescription
 import androidx.test.espresso.matcher.ViewMatchers.withId
 import androidx.test.espresso.matcher.ViewMatchers.withText
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -18,7 +19,8 @@ import org.junit.runner.RunWith
 
 /**
  * 主界面的 UI 测试（Espresso）：
- * 校验玩家信息的显示、两个二级界面的跳转，以及"关于"菜单弹出的对话框。
+ * 校验默认显示的个人信息 Fragment、二级界面跳转、
+ * 底部导航切换三个 Fragment，以及"关于"菜单弹出的对话框。
  */
 @RunWith(AndroidJUnit4::class)
 class MainActivityTest {
@@ -28,10 +30,12 @@ class MainActivityTest {
     @Before
     fun setUp() {
         PlayerStore.reset(context)
+        context.deleteFile("game_two.dat")
+        context.deleteFile("game_three.dat")
     }
 
     @Test
-    fun showsCurrentPlayerInformation() {
+    fun showsPersonalInfoFragmentOnStart() {
         ActivityScenario.launch(MainActivity::class.java)
 
         onView(withId(R.id.tvName)).check(matches(withText(PlayerStore.name)))
@@ -43,7 +47,7 @@ class MainActivityTest {
         onView(withId(R.id.tvHighScore))
             .check(matches(withText(context.getString(R.string.score_format, 0))))
         onView(withId(R.id.btnEditInfo)).check(matches(isDisplayed()))
-        onView(withId(R.id.btnPlayGame)).check(matches(isDisplayed()))
+        onView(withId(R.id.bottomNav)).check(matches(isDisplayed()))
     }
 
     @Test
@@ -57,14 +61,27 @@ class MainActivityTest {
     }
 
     @Test
-    fun clickPlayGame_opensCardGameActivity() {
+    fun clickPairTab_showsSixteenCards() {
         ActivityScenario.launch(MainActivity::class.java)
 
-        onView(withId(R.id.btnPlayGame)).perform(scrollTo(), click())
+        onView(withContentDescription(R.string.tab_pair)).perform(click())
 
-        onView(withId(R.id.rvCards)).check(matches(isDisplayed()))
+        onView(withId(R.id.rvCards)).check(matches(withItemCount(16)))
         onView(withId(R.id.tvScore))
             .check(matches(withText(context.getString(R.string.score_format, 0))))
+        onView(withId(R.id.tvMode))
+            .check(matches(withText(context.getString(R.string.mode_format, 2))))
+    }
+
+    @Test
+    fun clickTripleTab_showsTwentyFourCards() {
+        ActivityScenario.launch(MainActivity::class.java)
+
+        onView(withContentDescription(R.string.tab_triple)).perform(click())
+
+        onView(withId(R.id.rvCards)).check(matches(withItemCount(24)))
+        onView(withId(R.id.tvMode))
+            .check(matches(withText(context.getString(R.string.mode_format, 3))))
     }
 
     @Test
@@ -73,7 +90,6 @@ class MainActivityTest {
 
         onView(withText(R.string.menu_about)).perform(click())
 
-        // 对话框里的版本、作者、学号都来自 resources / PlayerStore
         onView(withId(R.id.tvAboutVersion)).check(
             matches(withText(context.getString(R.string.about_version, context.getString(R.string.app_version))))
         )
